@@ -1,5 +1,7 @@
-// include/CamaraVision.h
 #pragma once
+
+#include <string>
+
 #include "Dispositivo.h"
 
 namespace calidad {
@@ -9,7 +11,7 @@ public:
     explicit CamaraVision(const std::string& id);
 
     std::string descripcion() const override;
-    bool inspeccionar(const Pieza& pieza) override;
+    bool inspeccionar(const Pieza& pieza) const override;
 };
 
 }  // namespace calidad
