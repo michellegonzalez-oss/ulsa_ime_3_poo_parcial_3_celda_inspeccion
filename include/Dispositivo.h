@@ -16,7 +16,7 @@ public:
     const std::string& id() const { return id_; }
 
     virtual std::string descripcion() const = 0;
-    virtual bool inspeccionar(const Pieza& pieza) = 0;
+    virtual bool inspeccionar(const Pieza& pieza) const = 0;
 };
 
 } 
