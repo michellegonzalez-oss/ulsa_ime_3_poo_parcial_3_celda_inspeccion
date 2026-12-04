@@ -2,13 +2,37 @@
 
 namespace calidad {
 
-void ReporteTurno::registrarPieza(bool fueAceptada) {
+ReporteTurno::ReporteTurno(int inspeccionadas, int aceptadas,
+                           const std::map<std::string, int>& rechazos)
+    : inspeccionadas_(inspeccionadas), aceptadas_(aceptadas), rechazos_(rechazos) {}
+
+void ReporteTurno::registrarPieza(bool aceptada) {
     inspeccionadas_++;
-    if (fueAceptada) {
+    if (aceptada) {
         aceptadas_++;
-    } else {
-        rechazadas_++;
     }
+}
+
+void ReporteTurno::registrarRechazo(const std::string& idDispositivo) {
+    rechazos_[idDispositivo]++;
+}
+
+bool ReporteTurno::operator==(const ReporteTurno& otro) const {
+    return inspeccionadas_ == otro.inspeccionadas_ &&
+           aceptadas_ == otro.aceptadas_ &&
+           rechazos_ == otro.rechazos_;
+}
+
+std::ostream& operator<<(std::ostream& os, const ReporteTurno& r) {
+    os << "=== Reporte de turno ===\n"
+       << "Inspeccionadas: " << r.inspeccionadas() << '\n'
+       << "Aceptadas: " << r.aceptadas() << '\n'
+       << "Rechazadas: " << r.rechazadas() << '\n'
+       << "Rechazos por dispositivo:\n";
+    for (const auto& par : r.rechazos_) {
+        os << "  " << par.first << ": " << par.second << '\n';
+    }
+    return os;
 }
 
 }  // namespace calidad

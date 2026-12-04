@@ -1,65 +1,42 @@
 #include <iostream>
-#include <vector>
 
-#include "CeldaInspeccion.h"
-#include "DatosTurno.h"
-#include "Pieza.h"
 #include "Bascula.h"
-#include "BasculaMin.h"
 #include "CalibradorLaser.h"
 #include "CamaraVision.h"
+#include "CeldaInspeccion.h"
+#include "DatosTurno.h"
+#include "ReporteTurno.h"
 #include "SensorTemperatura.h"
-
-using namespace calidad;
+// #include "BasculaMin.h"   // prueba de extensibilidad (ver README, seccion 7)
 
 int main() {
-    std::cout << "====================================================\n";
-    std::cout << "  CELDA ROBOTICA DE INSPECCION DE CALIDAD - PARCIAL 3\n";
-    std::cout << "====================================================\n\n";
+    // 1. Dispositivos como objetos locales (la celda no es duena de ellos)
+    calidad::Bascula bascula("B-01", 10.0, 15.0, 0.4);
+    calidad::CalibradorLaser laser("L-01", 49.5, 50.5, -0.3);
+    calidad::CamaraVision camara("V-01");
+    calidad::SensorTemperatura temperatura("T-01", 20.0, 35.0);
+    // calidad::BasculaMin basculaMin("W-01", 11.0);
 
-    // 1. Instanciación de dispositivos con tolerancias según piezasDelTurno()
-    Bascula bascula("B-01", 10.0, 16.0, 2.0);  // Desfase inicial = +2.0 kg
-    BasculaMin basculaMin("W-01", 11.0);        
-    CalibradorLaser laser("L-01", 49.8, 50.8, -1.5);   // Desfase inicial = -1.5 mm
-    CamaraVision camara("C-01");
-    SensorTemperatura temp("T-01", 30.0);               // Máximo 30.0 °C
-
-    // 2. Configurar Celda (Agregación)
-    CeldaInspeccion celda;
+    // 2. Celda, agregando por direccion en el orden B, L, V, T
+    calidad::CeldaInspeccion celda;
     celda.agregarDispositivo(&bascula);
-    celda.agregarDispositivo(&basculaMin);
     celda.agregarDispositivo(&laser);
     celda.agregarDispositivo(&camara);
-    celda.agregarDispositivo(&temp);
+    celda.agregarDispositivo(&temperatura);
+    // celda.agregarDispositivo(&basculaMin);
 
-    // 3. Fase Pre-Turno: Calibración vía dynamic_cast
+    // 3. Turno
     celda.iniciarTurno();
-
-    // 4. Cargar lote real desde DatosTurno.cpp
-    std::vector<Pieza> lote = piezasDelTurno();
-
-    // 5. Procesar inspecciones
-    std::cout << "\n=== Procesando Piezas del Turno (" << lote.size() << " piezas) ===\n";
-    for (const Pieza& p : lote) {
-        bool aceptada = celda.procesar(p);
-        std::cout << p 
-                  << " | Peso: " << p.peso() << "kg"
-                  << " | Largo: " << p.largo() << "mm"
-                  << " | Temp: " << p.temperatura() << "C"
-                  << " | Defectos: " << p.defectos()
-                  << " -> " << (aceptada ? "[ ACEPTADA ]" : "[ RECHAZADA ]") 
-                  << '\n';
+    for (const calidad::Pieza& pieza : calidad::piezasDelTurno()) {
+        celda.procesar(pieza);
     }
 
-    // 6. Reporte Final
-    const ReporteTurno& reporte = celda.reporte();
-    std::cout << "\n====================================================\n";
-    std::cout << "               REPORTE FINAL DEL TURNO               \n";
-    std::cout << "====================================================\n";
-    std::cout << " Total Piezas Inspeccionadas : " << reporte.inspeccionadas() << '\n';
-    std::cout << " Total Piezas Aceptadas      : " << reporte.aceptadas() << '\n';
-    std::cout << " Total Piezas Rechazadas     : " << reporte.rechazadas() << '\n';
-    std::cout << "====================================================\n";
+    // 4. Reporte
+    std::cout << '\n' << celda.reporte();
 
+    // 5. Verificacion contra el reporte esperado (equipo de 5)
+    calidad::ReporteTurno esperado(12, 6, {{"B-01", 2}, {"L-01", 2}, {"T-01", 2}, {"V-01", 2}});
+    std::cout << (celda.reporte() == esperado ? "Reporte correcto" : "Reporte con diferencias")
+              << '\n';
     return 0;
 }
