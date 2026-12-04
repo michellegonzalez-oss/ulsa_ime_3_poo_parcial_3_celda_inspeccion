@@ -2,13 +2,13 @@
 
 namespace calidad {
 
-SensorTemperatura::SensorTemperatura(const std::string& id, double tempMax)
-    : Dispositivo(id), tempMax_(tempMax) {}
+SensorTemperatura::SensorTemperatura(const std::string& id, double tempMin, double tempMax)
+    : Dispositivo(id), tempMin_(tempMin), tempMax_(tempMax) {}
 
-std::string SensorTemperatura::descripcion() const { return "Sensor Térmico Infrarrojo"; }
+std::string SensorTemperatura::descripcion() const { return "Sensor temperatura"; }
 
-bool SensorTemperatura::inspeccionar(const Pieza& pieza) {
-    return (pieza.temperatura() <= tempMax_);
+bool SensorTemperatura::inspeccionar(const Pieza& pieza) const {
+    return pieza.temperatura() >= tempMin_ && pieza.temperatura() <= tempMax_;
 }
 
 }  // namespace calidad
