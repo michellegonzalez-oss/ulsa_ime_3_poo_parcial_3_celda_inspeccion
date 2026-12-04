@@ -1,4 +1,7 @@
 #pragma once
+
+#include <string>
+
 #include "Calibrable.h"
 #include "Dispositivo.h"
 
@@ -11,13 +14,11 @@ private:
     double desfase_;
 
 public:
-Bascula(const std::string& id, double pesoMin, double pesoMax, double desfaseFabrica);
+    Bascula(const std::string& id, double pesoMin, double pesoMax, double desfaseFabrica);
 
-    bool necesitaCalibracion() const override;
     bool calibrar() override;
-
     std::string descripcion() const override;
-    bool inspeccionar(const Pieza& pieza) override;
+    bool inspeccionar(const Pieza& pieza) const override;
 };
 
-} 
+}  // namespace calidad
