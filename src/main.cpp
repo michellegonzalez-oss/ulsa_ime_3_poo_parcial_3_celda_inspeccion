@@ -7,7 +7,7 @@
 #include "DatosTurno.h"
 #include "ReporteTurno.h"
 #include "SensorTemperatura.h"
-// #include "BasculaMin.h"   // prueba de extensibilidad (ver README, seccion 7)
+#include "BasculaMin.h"   // prueba de extensibilidad (ver README, seccion 7)
 
 int main() {
     // 1. Dispositivos como objetos locales (la celda no es duena de ellos)
@@ -15,7 +15,7 @@ int main() {
     calidad::CalibradorLaser laser("L-01", 49.5, 50.5, -0.3);
     calidad::CamaraVision camara("V-01");
     calidad::SensorTemperatura temperatura("T-01", 20.0, 35.0);
-    // calidad::BasculaMin basculaMin("W-01", 11.0);
+    calidad::BasculaMin basculaMin("W-01", 11.0);
 
     // 2. Celda, agregando por direccion en el orden B, L, V, T
     calidad::CeldaInspeccion celda;
@@ -23,7 +23,7 @@ int main() {
     celda.agregarDispositivo(&laser);
     celda.agregarDispositivo(&camara);
     celda.agregarDispositivo(&temperatura);
-    // celda.agregarDispositivo(&basculaMin);
+    celda.agregarDispositivo(&basculaMin);
 
     // 3. Turno
     celda.iniciarTurno();
