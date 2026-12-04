@@ -1,44 +1,32 @@
 #pragma once
 
+#include <map>
+#include <ostream>
+#include <string>
+
 namespace calidad {
 
 class ReporteTurno {
 private:
     int inspeccionadas_ = 0;
     int aceptadas_ = 0;
-    int rechazadas_ = 0;
+    std::map<std::string, int> rechazos_;  // id de dispositivo -> rechazos
 
 public:
-    // 1. Constructor por defecto (reporte vacio, todo en 0)
     ReporteTurno() = default;
+    ReporteTurno(int inspeccionadas, int aceptadas,
+                 const std::map<std::string, int>& rechazos);
 
-    // 2. Constructor con valores fijos (para el reporte esperado)
-    ReporteTurno(int inspeccionadas, int aceptadas, int rechazadas)
-        : inspeccionadas_(inspeccionadas),
-          aceptadas_(aceptadas),
-          rechazadas_(rechazadas) {}
+    void registrarPieza(bool aceptada);
+    void registrarRechazo(const std::string& idDispositivo);
 
-    // 3. Registrar una pieza (igual que antes)
-    void registrarPieza(bool fueAceptada);
-
-    // 4. Getters (igual que antes)
     int inspeccionadas() const { return inspeccionadas_; }
-    int aceptadas()      const { return aceptadas_; }
-    int rechazadas()     const { return rechazadas_; }
+    int aceptadas() const { return aceptadas_; }
+    int rechazadas() const { return inspeccionadas_ - aceptadas_; }
 
-    // 5. Comparacion entre dos reportes
-    bool operator==(const ReporteTurno& otro) const {
-        return inspeccionadas_ == otro.inspeccionadas_ &&
-               aceptadas_      == otro.aceptadas_      &&
-               rechazadas_     == otro.rechazadas_;
-    }
+    bool operator==(const ReporteTurno& otro) const;
 
-    bool operator!=(const ReporteTurno& otro) const {
-        return !(*this == otro);
-    }
+    friend std::ostream& operator<<(std::ostream& os, const ReporteTurno& r);
 };
 
 }  // namespace calidad
-
-
-
