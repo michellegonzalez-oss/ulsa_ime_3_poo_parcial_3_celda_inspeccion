@@ -41,16 +41,20 @@ Si estuviera en Calibrable también, tendría que regresar std::unique_ptr<Calib
 
 6.- 
     A.-¿Quién es el dueño de los prototipos del catálogo? 
+El propio catálogo: guarda std::map<std::string, std::unique_ptr<Dispositivo>>.
 
     B.-¿Qué debe pasar si se pide una clave que no existe?
+crear() devuelve nullptr y no rompe el programa. main revisa el resultado: si es nullptr, imprime un mensaje de error y termina con código 1. También hay contiene(clave) para preguntar antes.
 
     C.-¿Quién es el dueño de los clones que entrega el catálogo? 
+La celda (CeldaInspeccion). El catálogo los entrega y se desentiende de ellos; main los traslada con std::move a agregarDispositivo() y la celda los guarda en un std::vector<std::unique_ptr<Dispositivo>>.
 
     D.-¿Cuánto tiempo vive cada clon y cuánto tiempo los necesita la celda? 
         (Recuerden que en el tercer parcial la celda usa dispositivos que no le pertenecen (agregación).) 
+Cada clon vive desde que el catálogo lo crea hasta que la celda se destruye, y la celda lo necesita durante todo el turno, es decir, el mismo tiempo. Los prototipos del catálogo viven mientras exista el catálogo, que es independiente de los clones.
 
     E.-¿Mantienen esa decisión o la celda pasa a ser dueña de sus dispositivos?
-
+La celda pasa a ser dueña (composición). En el 3er parcial los dispositivos eran variables locales de main y la celda guardaba su dirección. Ahora los clones no tienen otro dueño: si la celda guardara solo punteros crudos o el .get() de un unique_ptr temporal, se destruirían al terminar esa línea y la celda quedaría con punteros colgantes, un error que el compilador no detecta. Con este cambio, la celda sí destruye dispositivos a través de un Dispositivo*, y por eso el destructor virtual deja de ser teórico (pregunta 3 del Experimento 2).
 
 7.-Si mañana llega un dispositivo nuevo, 
     A.-¿hay que modificar el catálogo?
