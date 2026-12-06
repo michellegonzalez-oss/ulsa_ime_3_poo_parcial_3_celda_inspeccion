@@ -58,7 +58,7 @@ La celda pasa a ser dueña (composición). En el 3er parcial los dispositivos er
 
 7.-Si mañana llega un dispositivo nuevo, 
     A.-¿hay que modificar el catálogo?
-
+La celda pasa a ser dueña (composición). En el 3er parcial los dispositivos eran variables locales de main y la celda guardaba su dirección. Ahora los clones no tienen otro dueño: si la celda guardara solo punteros crudos o el .get() de un unique_ptr temporal, se destruirían al terminar esa línea y la celda quedaría con punteros colgantes, un error que el compilador no detecta. Con este cambio, la celda sí destruye dispositivos a través de un Dispositivo*, y por eso el destructor virtual deja de ser teórico (pregunta 3 del Experimento 2).
 
 **Preguntas guía: delegación**
 1.-Revisen las inspecciones de todos sus dispositivos. 
