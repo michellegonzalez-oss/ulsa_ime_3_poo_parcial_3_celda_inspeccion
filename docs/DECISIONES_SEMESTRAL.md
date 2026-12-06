@@ -2,26 +2,34 @@
 1.- 
     A.-¿Por qué no pueden copiar un dispositivo usando el constructor de copia a través de un
         Dispositivo* ? (Recuerden su experimento de slicing y el ejemplo 06 .)
+Porque el compilador decide qué constructor de copia usar según el tipo estático del puntero (Dispositivo), no según el tipo real del objeto (Bascula, CamaraVision...). Escribir new Dispositivo(*d) copiaría solo la parte base y se perderían los atributos de la clase derivada (slicing, como en el Experimento 1 y el ejemplo 06). Además, Dispositivo es abstracta, así que ni siquiera se puede crear un objeto de ese tipo; y su constructor de copia es protected, así que nadie fuera de la jerarquía puede copiarlo. La solución es un método virtual (clonar()): cada clase concreta sabe copiarse con su tipo real.
 
 2.- 
     A.-¿Qué debe regresar clonar() ? 
+std::unique_ptr<Dispositivo>: un dispositivo nuevo, copia del objeto real, con un id nuevo. Su firma es virtual std::unique_ptr<Dispositivo> clonar(const std::string& nuevoId) const = 0;. Es const porque no modifica al objeto que se clona.
 
     B.-¿Quién es el dueño de la copia y quién la libera? 
+Quien recibe el clon es su dueño y es quien lo libera. En el proyecto, CatalogoPrototipos::crear() entrega el clon, main lo pasa con std::move a la celda y la celda es la dueña, así que lo libera cuando se destruye.
 
     C.-¿Puntero crudo o std::unique_ptr ?
-
+std::unique_ptr. Con puntero crudo alguien tendría que acordarse de hacer delete y habría fugas o dobles liberaciones; con unique_ptr la propiedad es única y se libera sola. Tampoco usamos retorno covariante, porque no funciona con unique_ptr.
 
 3.- 
     A.-¿Un clon debe tener la misma identidad (id) que su prototipo, o una nueva? 
+Una nueva.
 
     B.-¿Qué pasaría en el reporte si dos dispositivos de la celda tuvieran el mismo id? 
         (Antes de decidir, revisen cómo el reporte identifica a cada dispositivo y cómo main verifica 
         que el reporte es correcto. Con base en esto, decidan si clonar() recibe o no un parámetro.)
+        ¿Qué pasaría en el reporte si dos dispositivos de la celda tuvieran el mismo id?
+El reporte identifica a cada dispositivo por su id: guarda los rechazos en un std::map<std::string, int> cuya clave es el id. Si dos dispositivos tuvieran el mismo id, sus rechazos se sumarían en una sola línea (por ejemplo, B-01: 4) y el reporte no sería el esperado. Además, main verifica el resultado con operator== contra un reporte esperado que usa ids únicos (B-01, L-01, T-01, V-01, W-01), así que daría Reporte con diferencias. Por eso clonar() sí recibe un parámetro, el id nuevo, y el prototipo del catálogo lleva un id PROTO-... que nunca se usa en la celda.
 
 4.-Si clonan una báscula ya calibrada, 
     A.-¿el clon sale calibrado? 
+Sí. El clon copia el estado actual del objeto, incluido desfase_, que está en 0.0 si ya se calibró.
 
     B.-¿Eso es lo que quieren?
+ Sí, porque una copia debe ser fiel al original. Para obtener dispositivos descalibrados, los prototipos del catálogo se registran sin calibrar, con el desfase de fábrica, y cada clon sale de ahí. La prueba lo confirma: un clon calibrado acepta P-02 (15.0 kg), y otro clon nuevo, sin calibrar, la rechaza (15.0 + 0.4 = 15.4 kg).
 
 5.-Con herencia múltiple: 
     A.-¿ clonar() se declara en Dispositivo , en Calibrable o en ambas?
