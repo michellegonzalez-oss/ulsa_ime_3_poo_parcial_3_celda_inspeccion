@@ -33,8 +33,11 @@ Sí. El clon copia el estado actual del objeto, incluido desfase_, que está en 
 
 5.-Con herencia múltiple: 
     A.-¿ clonar() se declara en Dispositivo , en Calibrable o en ambas?
+Solo en Dispositivo. Calibrable representa una capacidad (poder calibrarse), no una cosa que se copie. Bascula y CalibradorLaser ya son Dispositivo, y su clonar() copia el objeto completo, incluida la parte Calibrable.
 
     B.-¿Qué tipo regresa en cada caso?
+Declarada en Dispositivo: regresa std::unique_ptr<Dispositivo>.
+Si estuviera en Calibrable también, tendría que regresar std::unique_ptr<Calibrable>, con un tipo distinto. Una clase como Bascula tendría dos métodos clonar() con el mismo nombre y parámetros pero distinto tipo de retorno, algo que C++ no permite sobrecargar. Además, el retorno covariante no funciona con unique_ptr. Por eso se declara solo en una base.
 
 6.- 
     A.-¿Quién es el dueño de los prototipos del catálogo? 
@@ -74,6 +77,6 @@ Sí. El clon copia el estado actual del objeto, incluido desfase_, que está en 
 
 5.-
     A.-¿Qué tendrían que hacer para lograr lo mismo solo con herencia? 
-    
+
     B.-¿Cuántas clases saldrían? 
         (Esta respuesta es su análisis de ventajas y desventajas.)
