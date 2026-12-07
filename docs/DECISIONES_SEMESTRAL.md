@@ -65,9 +65,11 @@ La celda pasa a ser dueña (composición). En el 3er parcial los dispositivos er
     Se repite la estructura: obtener un valor de la pieza (peso, largo, temperatura, defectos), sumarle el desfase si el dispositivo es calibrable, y decidir si se acepta. Lo que cambia entre dispositivos es la regla de decisión: rango [min, max] en la báscula, el láser y el sensor; "exactamente 0" en la cámara; "mínimo" en BasculaMin.
 
 2.-
-    A.-¿Esa parte podría ser responsabilidad de otro objeto? 
+    A.-¿Esa parte podría ser responsabilidad de otro objeto?
+    Sí: un objeto ReglaAceptacion, con dos implementaciones, ReglaRango y ReglaMinima. El dispositivo conserva su papel de medir y la regla se encarga de decidir. 
 
     B.-¿Qué le preguntaría el dispositivo a ese objeto?
+    acepta(valorMedido): "¿este valor se acepta?". Por ejemplo, la báscula hace regla().acepta(pieza.peso() + desfase_).
 
 3.-
     A.-¿Les sirve poder cambiar al colaborador mientras el programa corre? 
