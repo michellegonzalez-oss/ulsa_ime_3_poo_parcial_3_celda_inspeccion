@@ -97,3 +97,12 @@ La celda pasa a ser dueña (composición). En el 3er parcial los dispositivos er
     B.-¿Cuántas clases saldrían? 
         (Esta respuesta es su análisis de ventajas y desventajas.)
         Con 5 dispositivos y 2 reglas, 10 clases concretas, y cada regla o dispositivo nuevo multiplica el número (explosión de clases). Con delegación son 5 dispositivos + 2 reglas = 7 clases concretas (8 con la interfaz ReglaAceptacion), y una regla nueva se agrega una sola vez y sirve para todos.
+
+Ventajas
+Desventajas
+Solo herencia
+Sin objetos extra, sin indirección
+Muchas clases; la regla es fija: un objeto no puede cambiar de clase en ejecución
+Delegación
+Menos clases; la regla se cambia en ejecución; se reutiliza
+Un objeto más por dispositivo, una llamada extra y hay que clonar también al colaborador
