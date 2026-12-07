@@ -73,8 +73,13 @@ La celda pasa a ser dueña (composición). En el 3er parcial los dispositivos er
 
 3.-
     A.-¿Les sirve poder cambiar al colaborador mientras el programa corre? 
+    Sí. Con setRegla() se puede cambiar un límite o la forma de evaluar sin crear clases ni reconstruir el dispositivo. En las pruebas se cambia la regla de una báscula a ReglaRango(0, 100) y su resultado cambia.
     
     B.-Si es así, ¿cómo evitan que alguien les pase un colaborador nulo? (Ejemplo 17.)
+    El constructor de Dispositivo lanza std::invalid_argument si la regla es nula.
+    setRegla(nullptr) devuelve false y conserva la regla anterior.
+    Así, regla() nunca es nula y los dispositivos no necesitan revisar nada antes de usarla.
+
 
 4.-Cuando se clona un dispositivo que tiene un colaborador, 
     A.-¿el clon comparte al colaborador o tiene su propia copia? 
