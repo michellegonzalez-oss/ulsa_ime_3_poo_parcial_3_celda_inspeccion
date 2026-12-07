@@ -83,8 +83,12 @@ La celda pasa a ser dueña (composición). En el 3er parcial los dispositivos er
 
 4.-Cuando se clona un dispositivo que tiene un colaborador, 
     A.-¿el clon comparte al colaborador o tiene su propia copia? 
+    Tiene su propia copia (copia profunda). El constructor de copia de Dispositivo llama a regla_->clonar(), y cada regla sabe copiarse a sí misma.
     
     B.-¿Qué problema aparece en cada caso? (Ejemplos 10 y 23.)
+    Si se compartiera (copia superficial): cambiar la regla de un clon cambiaría la del prototipo y la de todos los demás clones; además, al destruirse uno de ellos se liberaría una regla que los otros siguen usando (doble delete o puntero colgante).
+    Con copia profunda: cada clon es independiente, a cambio de copiar un objeto más por clon. La prueba lo verifica: se cambia la regla de un clon y el prototipo conserva la suya.
+
 
 5.-
     A.-¿Qué tendrían que hacer para lograr lo mismo solo con herencia? 
