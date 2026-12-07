@@ -21,7 +21,6 @@ Una nueva.
     B.-¿Qué pasaría en el reporte si dos dispositivos de la celda tuvieran el mismo id? 
         (Antes de decidir, revisen cómo el reporte identifica a cada dispositivo y cómo main verifica 
         que el reporte es correcto. Con base en esto, decidan si clonar() recibe o no un parámetro.)
-        ¿Qué pasaría en el reporte si dos dispositivos de la celda tuvieran el mismo id?
 El reporte identifica a cada dispositivo por su id: guarda los rechazos en un std::map<std::string, int> cuya clave es el id. Si dos dispositivos tuvieran el mismo id, sus rechazos se sumarían en una sola línea (por ejemplo, B-01: 4) y el reporte no sería el esperado. Además, main verifica el resultado con operator== contra un reporte esperado que usa ids únicos (B-01, L-01, T-01, V-01, W-01), así que daría Reporte con diferencias. Por eso clonar() sí recibe un parámetro, el id nuevo, y el prototipo del catálogo lleva un id PROTO-... que nunca se usa en la celda.
 
 4.-Si clonan una báscula ya calibrada, 
@@ -63,6 +62,7 @@ La celda pasa a ser dueña (composición). En el 3er parcial los dispositivos er
 **Preguntas guía: delegación**
 1.-Revisen las inspecciones de todos sus dispositivos. 
     A.-¿Qué parte cambia de un dispositivo a otro y qué parte se repite?
+    Se repite la estructura: obtener un valor de la pieza (peso, largo, temperatura, defectos), sumarle el desfase si el dispositivo es calibrable, y decidir si se acepta. Lo que cambia entre dispositivos es la regla de decisión: rango [min, max] en la báscula, el láser y el sensor; "exactamente 0" en la cámara; "mínimo" en BasculaMin.
 
 2.-
     A.-¿Esa parte podría ser responsabilidad de otro objeto? 
