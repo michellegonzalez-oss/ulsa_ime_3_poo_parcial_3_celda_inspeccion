@@ -92,6 +92,8 @@ La celda pasa a ser dueña (composición). En el 3er parcial los dispositivos er
 
 5.-
     A.-¿Qué tendrían que hacer para lograr lo mismo solo con herencia? 
+    Crear una subclase por cada combinación de dispositivo y regla: BasculaRango, BasculaMinima, LaserRango, LaserMinima, etc.
 
     B.-¿Cuántas clases saldrían? 
         (Esta respuesta es su análisis de ventajas y desventajas.)
+        Con 5 dispositivos y 2 reglas, 10 clases concretas, y cada regla o dispositivo nuevo multiplica el número (explosión de clases). Con delegación son 5 dispositivos + 2 reglas = 7 clases concretas (8 con la interfaz ReglaAceptacion), y una regla nueva se agrega una sola vez y sirve para todos.
